@@ -38,11 +38,9 @@ def find_outages(checks, interval_minutes=10, min_failed_checks=4):
     """
     outages = []
     services = sorted({row["service"] for row in checks})
-
     for service in services:
         service_checks = [r for r in checks if r["service"] == service]
         streak = []
-
         def save_streak():
             if len(streak) >= min_failed_checks:
                 outages.append({
@@ -52,7 +50,6 @@ def find_outages(checks, interval_minutes=10, min_failed_checks=4):
                     "failed_checks": len(streak),
                     "duration_minutes": len(streak) * interval_minutes,
                 })
-
         for row in service_checks:
             if is_failed(row):
                 streak.append(row)
